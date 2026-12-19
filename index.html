@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Портфолио Радмира Семенова — веб-разработка, программирование, автоматизация и AI-решения." />
+  <meta name="theme-color" content="#f2f0ec" />
+  <title>Радмир Семенов — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="На главную">RADMiR<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#about" data-i18n="navAbout">Обо мне</a>
+      <a href="#services" data-i18n="navServices">Услуги</a>
+      <a href="#projects" data-i18n="navProjects">Проекты</a>
+      <a href="#contact" data-i18n="navContact">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <div class="language-switch" aria-label="Выбор языка">
+        <button class="lang-btn active" data-lang="ru">RU</button><span>/</span>
+        <button class="lang-btn" data-lang="kz">KZ</button><span>/</span>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему"><span class="theme-icon">☾</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="availability">Открыт к интересным проектам</span></div>
+        <p class="overline" data-i18n="heroOverline">WEB DEVELOPER & SOFTWARE DEVELOPER</p>
+        <h1 data-i18n="heroTitle">Превращаю идеи<br>в <em>цифровые решения.</em></h1>
+        <p class="hero-description" data-i18n="heroText">Разрабатываю современные сайты, программы и инструменты, автоматизирую задачи и помогаю воплощать идеи в работающие продукты.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#projects"><span data-i18n="viewProjects">Смотреть проекты</span><span>↗</span></a>
+          <a class="text-link" href="#contact"><span data-i18n="contactMe">Связаться со мной</span><span>→</span></a>
+        </div>
+        <div class="hero-meta"><span data-i18n="heroMeta1">РАЗРАБОТКА · ПРОГРАММИРОВАНИЕ · АВТОМАТИЗАЦИЯ</span><span>ASTANA, KZ</span></div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+        <div class="visual-glass main-glass">
+          <div class="glass-top"><span data-i18n="digitalLab">DIGITAL WORKSPACE</span><span class="tiny-cross">✳</span></div>
+          <div class="visual-monogram">R<span>.</span></div>
+          <div class="visual-bottom"><span data-i18n="creativeCode">CREATIVE CODE<br>THOUGHTFUL DESIGN</span><span>01 — 05</span></div>
+        </div>
+        <div class="floating-card float-top"><span class="float-icon">✳</span><span data-i18n="floatWeb">Web experiences</span></div>
+        <div class="floating-card float-bottom"><span class="float-icon">⌘</span><span data-i18n="floatCode">Custom programming</span></div>
+        <div class="visual-caption" data-i18n="visualCaption">ИДЕЯ → ДИЗАЙН → РЕАЛИЗАЦИЯ</div>
+      </div>
+    </section>
+
+    <section class="intro-strip section-wrap reveal">
+      <p data-i18n="introStrip">Не ограничиваюсь одним направлением — подбираю технологии под задачу и создаю решения, которые действительно работают.</p>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </section>
+
+    <section class="section section-wrap" id="about">
+      <div class="section-heading reveal"><p class="section-index">01 / ABOUT</p><h2 data-i18n="aboutHeading">Знакомство<br>с разработчиком.</h2></div>
+      <div class="about-layout">
+        <div class="about-lead reveal"><span class="large-quote">“</span><p data-i18n="aboutLead">Мне нравится превращать идеи в понятные, удобные и функциональные цифровые продукты.</p></div>
+        <div class="about-body reveal"><p data-i18n="aboutText1">Меня зовут Радмир Семенов. Я начинающий разработчик, который изучает веб-разработку, программирование и современные цифровые технологии.</p><p data-i18n="aboutText2">Работаю над сайтами и веб-приложениями, пишу программы и скрипты, экспериментирую с автоматизацией и искусственным интеллектом. Каждый проект помогает мне получать новый опыт и совершенствовать подход к разработке.</p><div class="signature">Radmir Semenov <span>— Web Developer</span></div></div>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="services">
+      <div class="section-heading reveal"><p class="section-index">02 / WHAT I DO</p><h2 data-i18n="servicesHeading">Чем могу<br>быть полезен.</h2><p class="heading-note" data-i18n="servicesIntro">От сайта для бизнеса до программы, которая экономит время. Обсудим задачу и подберём подходящее решение.</p></div>
+      <div class="services-grid">
+        <article class="service-card reveal" data-service="website"><div class="card-top"><span>01</span><span class="service-symbol">↗</span></div><div class="service-art art-browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-lines"><b></b><b></b><b></b></div><div class="browser-block"></div></div><p class="card-category">WEB DEVELOPMENT</p><h3 data-i18n="service1Title">Сайт для вашего бизнеса</h3><p data-i18n="service1Text">Покажите клиентам, чем вы занимаетесь. Создам аккуратный сайт с услугами, примерами работ и удобной связью.</p><button class="card-link order-service" data-service="website"><span data-i18n="discussService">Обсудить задачу</span> ↗</button></article>
+        <article class="service-card reveal" data-service="bot"><div class="card-top"><span>02</span><span class="service-symbol">✳</span></div><div class="service-art art-chat"><div class="chat-bubble bubble-left"></div><div class="chat-bubble bubble-right"></div><div class="chat-bubble bubble-left short"></div><div class="chat-send">↑</div></div><p class="card-category">TELEGRAM BOTS</p><h3 data-i18n="service2Title">Telegram-бот для задач</h3><p data-i18n="service2Text">Приём заявок, ответы на частые вопросы, уведомления и простые сценарии — бот поможет автоматизировать общение.</p><button class="card-link order-service" data-service="bot"><span data-i18n="discussService">Обсудить задачу</span> ↗</button></article>
+        <article class="service-card reveal" data-service="python"><div class="card-top"><span>03</span><span class="service-symbol">⌘</span></div><div class="service-art art-code"><span>def</span> <b>save_time</b><span>():</span><br><i>&nbsp;&nbsp; automate(task)</i><br><em>&nbsp;&nbsp; return result</em><div class="code-cursor"></div></div><p class="card-category">PYTHON DEVELOPMENT</p><h3 data-i18n="service3Title">Программы и скрипты</h3><p data-i18n="service3Text">Если приходится делать одно и то же вручную, можно написать инструмент для обработки файлов, таблиц или данных.</p><button class="card-link order-service" data-service="python"><span data-i18n="discussService">Обсудить задачу</span> ↗</button></article>
+        <article class="service-card reveal" data-service="ai"><div class="card-top"><span>04</span><span class="service-symbol">✧</span></div><div class="service-art art-ai"><div class="ai-core">AI</div><div class="ai-node node-one"></div><div class="ai-node node-two"></div><div class="ai-node node-three"></div><div class="ai-line line-one"></div><div class="ai-line line-two"></div></div><p class="card-category">AI & AUTOMATION</p><h3 data-i18n="service4Title">ИИ и автоматизация</h3><p data-i18n="service4Text">Интеграция AI-инструментов в сайты и рабочие процессы: от помощника для ответов до обработки информации.</p><button class="card-link order-service" data-service="ai"><span data-i18n="discussService">Обсудить задачу</span> ↗</button></article>
+        <article class="service-card reveal" data-service="3d"><div class="card-top"><span>05</span><span class="service-symbol">◇</span></div><div class="service-art art-3d"><div class="cube"><span></span><span></span><span></span></div><div class="cube-shadow"></div></div><p class="card-category">INTERACTIVE & 3D</p><h3 data-i18n="service5Title">Интерактивные 3D-сайты</h3><p data-i18n="service5Text">Выразительная презентация продукта с анимацией, 3D-объектами и интерактивными элементами.</p><button class="card-link order-service" data-service="3d"><span data-i18n="discussService">Обсудить задачу</span> ↗</button></article>
+        <article class="service-card reveal" data-service="custom"><div class="card-top"><span>06</span><span class="service-symbol">＋</span></div><div class="service-art art-system"><div class="system-window window-a"></div><div class="system-window window-b"></div><div class="system-window window-c"></div><div class="system-dot"></div></div><p class="card-category">CUSTOM SOFTWARE</p><h3 data-i18n="service6Title">Индивидуальные решения</h3><p data-i18n="service6Text">Нужен небольшой веб-инструмент, панель управления или приложение? Разберём требования и спроектируем решение.</p><button class="card-link order-service" data-service="custom"><span data-i18n="discussService">Обсудить задачу</span> ↗</button></article>
+      </div>
+      <div class="service-disclaimer" data-i18n="serviceDisclaimer">Каждая задача оценивается индивидуально. Сначала обсуждаем требования, сроки и подходящий формат реализации.</div>
+    </section>
+
+    <section class="section projects-section section-wrap" id="projects">
+      <div class="section-heading reveal"><p class="section-index">03 / SELECTED WORKS</p><h2 data-i18n="projectsHeading">Проекты,<br>которые говорят за меня.</h2><p class="heading-note" data-i18n="projectsIntro">Учебные и демонстрационные работы, в которых я экспериментирую с дизайном, логикой и технологиями.</p></div>
+      <div class="projects-grid">
+        <article class="project-card project-wide reveal" data-project="redbull"><div class="project-preview preview-red"><div class="can-shape"><span>ENERGY</span><b>RB</b></div><div class="preview-label">INTERACTIVE 3D</div></div><div class="project-info"><div><span class="project-number">01 / CONCEPT PROJECT</span><h3>Red Bull 3D Experience</h3><p data-i18n="project1">Интерактивная 3D-презентация продукта с настройкой внешнего вида.</p></div><button class="round-arrow project-open" data-project="redbull" aria-label="Подробнее">↗</button></div><div class="tag-row"><span>Three.js</span><span>JavaScript</span><span>3D</span></div></article>
+        <article class="project-card reveal" data-project="weather"><div class="project-preview preview-weather"><div class="weather-sun"></div><div class="weather-cloud"></div><span class="weather-degree">22°</span><span class="weather-city">ASTANA</span></div><div class="project-info"><div><span class="project-number">02 / WEB APP</span><h3>Weather 3D</h3><p data-i18n="project2">Погодный интерфейс с данными прогноза и визуальными элементами.</p></div><button class="round-arrow project-open" data-project="weather" aria-label="Подробнее">↗</button></div><div class="tag-row"><span>JavaScript</span><span>API</span><span>CSS</span></div></article>
+        <article class="project-card reveal" data-project="perfume"><div class="project-preview preview-perfume"><div class="perfume-bottle"><div class="bottle-cap"></div><div class="bottle-label">NO. 08<br><small>ESSENCE</small></div></div><span class="perfume-word">ESSENCE</span></div><div class="project-info"><div><span class="project-number">03 / PRODUCT CONCEPT</span><h3>Luxury Perfume</h3><p data-i18n="project3">Концепт-конфигуратор парфюма с выбором композиции и объёма.</p></div><button class="round-arrow project-open" data-project="perfume" aria-label="Подробнее">↗</button></div><div class="tag-row"><span>JavaScript</span><span>UI Design</span></div></article>
+        <article class="project-card reveal" data-project="crypto"><div class="project-preview preview-crypto"><div class="crypto-top"><span>PORTFOLIO</span><span>↗</span></div><div class="crypto-value">$64,280</div><div class="crypto-change">+4.82%</div><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 94 C30 82 38 90 65 70 S110 86 138 56 S180 65 210 42 S255 70 280 35 S330 48 355 18 S380 24 400 8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0 94 C30 82 38 90 65 70 S110 86 138 56 S180 65 210 42 S255 70 280 35 S330 48 355 18 S380 24 400 8 L400 120 L0 120Z" fill="currentColor" opacity=".08"/></svg></div><div class="project-info"><div><span class="project-number">04 / DASHBOARD</span><h3>Crypto Dashboard</h3><p data-i18n="project4">Панель мониторинга криптовалют с графиками и рыночными данными.</p></div><button class="round-arrow project-open" data-project="crypto" aria-label="Подробнее">↗</button></div><div class="tag-row"><span>JavaScript</span><span>API</span><span>Charts</span></div></article>
+        <article class="project-card reveal" data-project="house"><div class="project-preview preview-house"><div class="house-scene"><div class="house-roof"></div><div class="house-body"><i></i><i></i><i></i><i></i></div></div><span class="house-caption">SMART LIVING</span></div><div class="project-info"><div><span class="project-number">05 / 3D EXPERIENCE</span><h3>Smart House 3D</h3><p data-i18n="project5">Интерактивная модель двухэтажного дома с комнатами и управлением сценой.</p></div><button class="round-arrow project-open" data-project="house" aria-label="Подробнее">↗</button></div><div class="tag-row"><span>Three.js</span><span>3D</span><span>JavaScript</span></div></article>
+      </div>
+      <p class="projects-note" data-i18n="projectsNote">Проекты представлены в демонстрационных целях. Их функциональность и доступность могут зависеть от внешних сервисов.</p>
+    </section>
+
+    <section class="section section-wrap" id="skills">
+      <div class="section-heading reveal"><p class="section-index">04 / TOOLKIT</p><h2 data-i18n="skillsHeading">Инструменты<br>и технологии.</h2></div>
+      <div class="skills-layout reveal"><p data-i18n="skillsText">Подбираю инструменты в зависимости от задачи. Продолжаю учиться, практиковаться и расширять технический стек.</p><div class="skills-list"><div><span>01</span><b>HTML / CSS</b><small>Структура и стилизация интерфейсов</small></div><div><span>02</span><b>JavaScript</b><small>Интерактивность и логика веб-приложений</small></div><div><span>03</span><b>Python</b><small>Программы, скрипты и автоматизация</small></div><div><span>04</span><b>Three.js</b><small>3D-сцены и интерактивная графика</small></div><div><span>05</span><b>APIs & AI tools</b><small>Интеграции и работа с внешними сервисами</small></div></div></div>
+    </section>
+
+    <section class="process-band section-wrap reveal"><div><p class="section-index">05 / PROCESS</p><h2 data-i18n="processHeading">Понятный путь<br>от идеи к результату.</h2></div><div class="process-steps"><div><span>01</span><b data-i18n="step1Title">Обсуждение</b><p data-i18n="step1Text">Разбираемся в задаче и целях.</p></div><div><span>02</span><b data-i18n="step2Title">План</b><p data-i18n="step2Text">Определяем функции и подход.</p></div><div><span>03</span><b data-i18n="step3Title">Разработка</b><p data-i18n="step3Text">Создаём и проверяем решение.</p></div><div><span>04</span><b data-i18n="step4Title">Результат</b><p data-i18n="step4Text">Передаём готовый проект.</p></div></div></section>
+
+    <section class="contact-section section-wrap" id="contact"><div class="contact-panel reveal"><div class="contact-copy"><p class="section-index">06 / CONTACT</p><h2 data-i18n="contactHeading">Есть идея?<br>Давайте обсудим.</h2><p data-i18n="contactText">Расскажите о своей задаче — вместе подумаем, как превратить её в работающий проект.</p></div><div class="contact-actions"><a class="contact-method telegram-link" href="https://t.me/znyvlkv" target="_blank" rel="noopener"><span class="method-icon">↗</span><span><small>TELEGRAM</small><b>@znyvlkv</b></span><span class="method-arrow">↗</span></a><a class="contact-method" href="https://wa.me/77079657282" target="_blank" rel="noopener"><span class="method-icon">◉</span><span><small>WHATSAPP</small><b>+7 707 965-72-82</b></span><span class="method-arrow">↗</span></a><a class="contact-method" href="tel:+77079657282"><span class="method-icon">＋</span><span><small data-i18n="phoneLabel">ТЕЛЕФОН</small><b>+7 707 965-72-82</b></span><span class="method-arrow">↗</span></a></div><div class="contact-foot"><span data-i18n="contactFoot">Обычно удобнее всего связаться в Telegram или WhatsApp.</span><span>ASTANA, KAZAKHSTAN</span></div></div></section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="brand" href="#home">RADMiR<span>.</span></a><span data-i18n="footerRole">Web Developer & Software Developer</span><span>© 2026 RADMiR SEMENOV</span><a href="#home" class="back-top" data-i18n="backTop">Наверх ↑</a></footer>
+
+  <div class="modal" id="detailModal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="section-index" id="modalKicker">DETAILS</p><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-tags" id="modalTags"></div><a class="button button-dark modal-cta" id="modalCta" href="https://t.me/znyvlkv" target="_blank" rel="noopener"><span data-i18n="modalCta">Обсудить похожий проект</span><span>↗</span></a></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
