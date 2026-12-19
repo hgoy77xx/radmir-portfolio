@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atmos — Weather 3D</title>
+<style>
+:root{--bg:#081321;--panel:rgba(17,34,55,.72);--line:rgba(255,255,255,.1);--muted:#9db0c7;--white:#f4f8ff;--accent:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 75% 5%,#183c5a 0,transparent 35%),linear-gradient(145deg,#07111f,#0b1b2c 65%,#101c31);color:var(--white);font:15px/1.5 Inter,system-ui,Arial}
+.wrap{max-width:1180px;margin:auto;padding:32px 24px 54px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;letter-spacing:.18em;font-size:14px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:42px 0 12px;letter-spacing:-.05em}.sub{color:var(--muted);max-width:600px}.search{display:flex;gap:10px;margin:28px 0;max-width:560px}.search input{flex:1;min-width:0;background:#ffffff0d;border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:white;outline:none}.search button,.unit{border:0;border-radius:14px;background:#a5e5ff;color:#092033;font-weight:800;padding:0 20px;cursor:pointer}.search button:disabled{opacity:.65;cursor:wait}.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7dd3fc22}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;backdrop-filter:blur(16px);box-shadow:0 20px 70px #0003}.hero{min-height:350px;position:relative;overflow:hidden}.city{color:var(--muted);font-size:14px}.temp{font-size:clamp(64px,10vw,104px);font-weight:300;letter-spacing:-.08em;margin:18px 0 0}.desc{font-size:19px}.details{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);margin-top:22px}.details b{color:white;display:block;font-size:17px}.scene{position:absolute;right:7%;top:10%;width:240px;height:230px;perspective:700px;pointer-events:none}.orb{position:absolute;width:130px;height:130px;right:25px;top:30px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff6c7,#ffd36b 35%,#f59e0b 75%);box-shadow:0 0 45px #ffc75b88,0 0 110px #ffb83e44;animation:float 6s ease-in-out infinite}.cloud{position:absolute;width:150px;height:46px;border-radius:50px;background:linear-gradient(180deg,#e8f5ff,#9ab8d0);filter:drop-shadow(0 14px 18px #0005);transform:rotateY(-18deg);animation:drift 9s ease-in-out infinite}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:65px;height:65px;left:24px;top:-28px}.cloud:after{width:82px;height:82px;right:18px;top:-42px}.c1{right:0;top:130px}.c2{right:95px;top:185px;transform:scale(.55);opacity:.7;animation-delay:-4s}@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}@keyframes drift{50%{transform:translateX(-18px) rotateY(-18deg)}}.side h3,.forecast h3{margin:0 0 18px;font-size:16px}.metric{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}.metric:last-child{border:0}.metric b{color:white}.forecast{margin-top:18px}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.day{padding:16px 8px;text-align:center;border-radius:16px;background:#ffffff08}.day small{color:var(--muted)}.day .ico{font-size:25px;margin:10px 0}.day b{display:block}.foot{color:#6f879f;font-size:12px;margin-top:22px}.error{color:#ffb7a9;min-height:22px;font-size:13px}
+@media(max-width:520px){.wrap{padding:22px 14px 36px}.search{flex-direction:column}.search button{min-height:48px}.panel{padding:19px}.tag{font-size:10px}.days{grid-template-columns:repeat(5,minmax(58px,1fr));overflow-x:auto}.day{padding:10px 3px}}@media(max-width:760px){.grid{grid-template-columns:1fr}.scene{right:0;transform:scale(.75);transform-origin:top right;opacity:.8}.hero{min-height:390px}.days{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.day{padding:12px 3px}.details{gap:14px}}
+</style></head><body>
+<style id="portfolio-back-style">
+#portfolio-back{position:fixed;z-index:99999;top:16px;left:16px;display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(12,16,20,.82);color:#fff;text-decoration:none;font:600 12px/1.2 system-ui,sans-serif;backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.22)}#portfolio-back:hover{background:rgba(35,45,52,.96)}@media(max-width:600px){#portfolio-back{top:10px;left:10px;padding:9px 12px}}
+</style>
+<a id="portfolio-back" href="../index.html#projects" aria-label="Вернуться в портфолио">← <span>В портфолио</span></a>
+<main class="wrap">
+<header class="top"><div class="brand">ATMOS<span>°</span></div><div class="tag">Weather experience / 01</div></header>
+<h1>Погода,<br>которую можно почувствовать.</h1><p class="sub">Минималистичная погодная станция с живыми данными, прогнозом и атмосферной 3D-сценой.</p>
+<div class="search"><input id="city" value="Астана" aria-label="Город" placeholder="Введите город"><button id="find">Найти город ↗</button></div><div class="error" id="error"></div>
+<section class="grid"><article class="panel hero"><div class="city" id="place">Астана, Казахстан</div><div class="temp" id="temp">—°</div><div class="desc" id="description">Загружаем погоду…</div><div class="details"><div>ОЩУЩАЕТСЯ<b id="feels">—</b></div><div>ВЛАЖНОСТЬ<b id="humidity">—</b></div><div>ВЕТЕР<b id="wind">—</b></div></div><div class="scene"><div class="orb"></div><div class="cloud c1"></div><div class="cloud c2"></div></div></article>
+<aside class="panel side"><h3>Состояние атмосферы</h3><div class="metric"><span>Видимость</span><b id="visibility">—</b></div><div class="metric"><span>Давление</span><b id="pressure">—</b></div><div class="metric"><span>Вероятность осадков</span><b id="rain">—</b></div><div class="metric"><span>Координаты</span><b id="coords">—</b></div><div class="metric"><span>Обновлено</span><b id="updated">—</b></div></aside></section>
+<section class="panel forecast"><h3>Прогноз на 5 дней</h3><div class="days" id="days"></div></section><div class="foot">Данные: Open-Meteo. Демонстрационный интерфейс независимого портфолио-проекта.</div>
+</main><script>
+const $ = (id) => document.getElementById(id);
+
+const weatherText = {
+  0:"Ясно",1:"Преимущественно ясно",2:"Переменная облачность",3:"Пасмурно",
+  45:"Туман",48:"Изморозь",51:"Лёгкая морось",53:"Морось",55:"Сильная морось",
+  56:"Ледяная морось",57:"Сильная ледяная морось",61:"Небольшой дождь",
+  63:"Дождь",65:"Сильный дождь",66:"Ледяной дождь",67:"Сильный ледяной дождь",
+  71:"Небольшой снег",73:"Снег",75:"Сильный снег",77:"Снежная крупа",
+  80:"Ливень",81:"Сильный ливень",82:"Очень сильный ливень",
+  85:"Снегопад",86:"Сильный снегопад",95:"Гроза",96:"Гроза с градом",99:"Сильная гроза"
+};
+
+const icon = (code) => {
+  if ([0,1].includes(code)) return "☀️";
+  if (code === 2) return "🌤️";
+  if (code === 3) return "☁️";
+  if ([45,48].includes(code)) return "🌫️";
+  if ([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return "🌧️";
+  if ([71,73,75,77,85,86].includes(code)) return "❄️";
+  return "⛈️";
+};
+
+const knownCities = {
+  "астана": { name:"Астана", country:"Казахстан", latitude:51.1694, longitude:71.4491 },
+  "astana": { name:"Астана", country:"Казахстан", latitude:51.1694, longitude:71.4491 }
+};
+
+async function getJson(url, label) {
+  let response;
+  try {
+    response = await fetch(url, { cache:"no-store" });
+  } catch (error) {
+    throw new Error("Не удалось подключиться к сервису " + label + ". Проверьте интернет или попробуйте позже.");
+  }
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Сервис " + label + " вернул некорректный ответ.");
+  }
+  if (!response.ok || data.error) {
+    const reason = data.reason || data.message || ("HTTP " + response.status);
+    throw new Error("Ошибка сервиса " + label + ": " + reason);
+  }
+  return data;
+}
+
+async function findCity(city) {
+  const normalized = city.trim().toLocaleLowerCase("ru");
+  const geocodeUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+    encodeURIComponent(city) + "&count=5&language=ru&format=json";
+  try {
+    const result = await getJson(geocodeUrl, "поиска города");
+    if (result.results && result.results.length) {
+      const preferred = result.results.find(x =>
+        (x.country_code || "").toUpperCase() === "KZ"
+      );
+      return preferred || result.results[0];
+    }
+  } catch (error) {
+    if (!knownCities[normalized]) throw error;
+  }
+  if (knownCities[normalized]) return knownCities[normalized];
+  throw new Error("Город не найден. Проверьте название и попробуйте ещё раз.");
+}
+
+function setLoading(isLoading) {
+  const button = $("find");
+  button.disabled = isLoading;
+  button.textContent = isLoading ? "Загружаем…" : "Найти город ↗";
+  $("error").textContent = "";
+  if (isLoading) $("description").textContent = "Получаем актуальную погоду…";
+}
+
+async function load(city) {
+  const query = (city || "").trim();
+  if (!query) {
+    $("error").textContent = "Введите название города.";
+    return;
+  }
+
+  setLoading(true);
+  try {
+    const place = await findCity(query);
+    const params = new URLSearchParams({
+      latitude: place.latitude,
+      longitude: place.longitude,
+      current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,surface_pressure,wind_speed_10m",
+      hourly: "visibility,precipitation_probability",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min",
+      forecast_days: "5",
+      timezone: "auto",
+      wind_speed_unit: "kmh"
+    });
+
+    const data = await getJson(
+      "https://api.open-meteo.com/v1/forecast?" + params.toString(),
+      "погодных данных"
+    );
+
+    const current = data.current;
+    const hourly = data.hourly;
+    const daily = data.daily;
+
+    if (!current || !hourly || !daily ||
+        !Number.isFinite(Number(current.temperature_2m)) ||
+        !Array.isArray(daily.time) || daily.time.length === 0) {
+      throw new Error("Погодный сервис вернул неполные данные. Попробуйте обновить страницу.");
+    }
+
+    $("place").textContent = [place.name, place.admin1, place.country].filter(Boolean).join(", ");
+    $("temp").textContent = Math.round(current.temperature_2m) + "°";
+    $("description").textContent = weatherText[current.weather_code] || "Переменная погода";
+    $("feels").textContent = current.apparent_temperature != null ? Math.round(current.apparent_temperature) + "°C" : "—";
+    $("humidity").textContent = current.relative_humidity_2m != null ? current.relative_humidity_2m + "%" : "—";
+    $("wind").textContent = current.wind_speed_10m != null ? Math.round(current.wind_speed_10m) + " км/ч" : "—";
+
+    let hourIndex = Array.isArray(hourly.time) ? hourly.time.indexOf(current.time) : -1;
+    if (hourIndex < 0 && Array.isArray(hourly.time)) {
+      const currentHour = String(current.time || "").slice(0, 13);
+      hourIndex = hourly.time.findIndex(t => String(t).slice(0, 13) === currentHour);
+    }
+    if (hourIndex < 0) hourIndex = 0;
+
+    const visibility = hourly.visibility?.[hourIndex];
+    const precipitation = hourly.precipitation_probability?.[hourIndex];
+    $("visibility").textContent = Number.isFinite(visibility) ? (visibility / 1000).toFixed(1) + " км" : "—";
+    $("pressure").textContent = current.surface_pressure != null ? Math.round(current.surface_pressure) + " гПа" : "—";
+    $("rain").textContent = precipitation != null ? precipitation + "%" : "—";
+    $("coords").textContent = Number(place.latitude).toFixed(2) + "°, " + Number(place.longitude).toFixed(2) + "°";
+    $("updated").textContent = current.time
+      ? new Date(current.time).toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"})
+      : "—";
+
+    $("days").innerHTML = daily.time.map((date, index) => {
+      const max = daily.temperature_2m_max?.[index];
+      const min = daily.temperature_2m_min?.[index];
+      const code = daily.weather_code?.[index];
+      return `<div class="day">
+        <small>${new Date(date + "T12:00:00").toLocaleDateString("ru-RU", {weekday:"short", day:"numeric"})}</small>
+        <div class="ico">${icon(code)}</div>
+        <b>${max != null ? Math.round(max) + "°" : "—"}</b>
+        <small>${min != null ? Math.round(min) + "°" : "—"}</small>
+      </div>`;
+    }).join("");
+
+    $("error").textContent = "";
+  } catch (error) {
+    console.error("Weather loading error:", error);
+    $("error").textContent = error.message || "Неизвестная ошибка при загрузке погоды.";
+    $("description").textContent = "Не удалось получить данные.";
+  } finally {
+    setLoading(false);
+  }
+}
+
+$("find").addEventListener("click", () => load($("city").value));
+$("city").addEventListener("keydown", event => {
+  if (event.key === "Enter") load($("city").value);
+});
+
+load("Астана");
+</script></body></html>

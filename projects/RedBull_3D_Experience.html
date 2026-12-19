@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff6a00">
+<title>3D EXPERIENCE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--orange:#ff6900;--deep:#a83200;--cream:#fff4df;--ink:#351506}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f85b00;color:var(--cream);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 35%,#ffb12e 0,#ff7900 38%,#ed4300 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{position:absolute;z-index:50;top:26px;left:5.5%;right:5.5%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 10px;border:1px solid #fff4df22;border-radius:28px;background:rgba(105,42,9,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{font-family:'Barlow Condensed';font-weight:900;font-size:20px;letter-spacing:1.2px;display:flex;align-items:center;gap:9px}.brand-mark{width:25px;height:25px;border:2px solid #fff4df;border-radius:50%;display:grid;place-items:center;font-size:12px}
+ .brand-note{font-size:9px;letter-spacing:2px;opacity:.75}.header-tools{display:flex;align-items:center;gap:18px;position:relative;z-index:52;flex:none}.language-switch{display:flex;gap:4px;padding:4px;border:1px solid #fff5df55;border-radius:22px;background:#87380b44;position:relative;z-index:53;flex:none}.lang{border:0;background:transparent;color:#fff4df;border-radius:16px;padding:6px 9px;font-size:9px;font-weight:800;letter-spacing:.5px}.lang.active{background:#fff4df;color:#57240c}.lang:focus-visible{outline:2px solid #fff4df;outline-offset:3px}
+.hero{min-height:760px;height:100svh;max-height:980px;position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:115px 5.5% 65px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:17% 2.5% 7%;border-radius:28px;background:linear-gradient(135deg,#b63c0c5c,#ff8b1a36 55%,#8d310b55);box-shadow:0 28px 70px #6e240b4a,inset 0 1px 0 #ffffff38;backdrop-filter:blur(4px);z-index:-1}
+.hero-copy{z-index:2;max-width:340px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:800;opacity:.8;margin-bottom:18px}
+h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(54px,7vw,100px);line-height:.82;letter-spacing:-2px;text-transform:uppercase;margin:0 0 22px;font-weight:900;text-shadow:0 5px 18px #9c350b36}
+h1 span{display:block;color:#ffe5b5}.hero-copy p{font-size:12px;line-height:1.8;max-width:300px;color:#fff0d7;margin:0 0 25px}
+.cta{border:0;border-radius:30px;background:#fff4df;color:#4c210e;padding:13px 20px;font-size:11px;font-weight:800;box-shadow:0 8px 20px #8e320c33;transition:transform .2s,box-shadow .2s}.cta:hover{transform:translateY(-3px);box-shadow:0 12px 26px #8e320c55}
+.stage{height:min(68vh,610px);min-height:390px;position:relative;z-index:0;cursor:grab;touch-action:pan-y}.stage:active{cursor:grabbing}#scene{width:100%;height:100%;display:block}
+.stage-glow{position:absolute;width:62%;height:16%;bottom:8%;left:19%;background:#8e2d08;filter:blur(35px);opacity:.38;border-radius:50%;pointer-events:none}
+.product-info{justify-self:end;text-align:right;z-index:2;align-self:center;margin-top:30px}.price{font-family:'Barlow Condensed';font-size:38px;font-weight:700}.old-price{font-size:17px;opacity:.55;text-decoration:line-through;margin-top:2px}.selected-flavour{font-size:9px;letter-spacing:1.5px;margin-top:9px;opacity:.82}.size-label{font-size:10px;margin:36px 0 13px;opacity:.8}
+.sizes{display:flex;gap:7px;justify-content:flex-end}.size{min-width:40px;height:40px;padding:0 10px;border:1px solid #fff5df55;background:#87380b44;color:white;border-radius:24px;font-size:10px;letter-spacing:.3px}.size.active{background:#fff4df;color:#57240c;border-color:#fff4df}.flavours .size{height:34px;font-size:8px;padding:0 11px}.volume-label{margin-top:20px!important}
+.side-note{position:absolute;left:5.5%;bottom:9%;font-size:10px;letter-spacing:1.5px;opacity:.78;text-transform:uppercase}.drag-note{position:absolute;right:5.5%;bottom:9%;font-size:10px;letter-spacing:1px;opacity:.7}
+.bottom-caption{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);font-family:'Barlow Condensed';font-weight:700;font-size:18px;text-align:center;line-height:1.05;letter-spacing:.6px}
+.scroll-cue{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:2px;opacity:.65}
+section.details{padding:115px 8%;background:#21140f;color:#fff1db;position:relative;overflow:hidden}
+.section-kicker{font-size:10px;letter-spacing:3px;color:#ff9a45;text-transform:uppercase;font-weight:800}
+.details h2{font-family:'Barlow Condensed';font-size:clamp(45px,7vw,86px);line-height:.9;text-transform:uppercase;margin:18px 0 20px;max-width:700px}
+.details-intro{max-width:510px;font-size:13px;line-height:1.8;color:#d8c5b5}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:65px}
+.feature{border-top:1px solid #ffffff38;padding:22px 10px 0 0}.feature strong{font-family:'Barlow Condensed';font-size:30px;display:block;margin-bottom:10px}.feature p{font-size:11px;line-height:1.7;color:#cbb9a9;max-width:260px}
+footer{background:#170e0a;color:#bda99a;padding:27px 8%;display:flex;justify-content:space-between;gap:20px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+#toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#25140c;color:#fff;padding:12px 18px;border-radius:30px;font-size:11px;opacity:0;transition:.25s;pointer-events:none;z-index:10}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;padding:100px 7% 70px;min-height:850px;height:auto}.hero:before{inset:13% 3% 6%}.hero-copy{grid-column:1;grid-row:1;max-width:300px}.stage{grid-column:1/3;grid-row:2;height:470px;min-height:0;margin-top:-15px}.product-info{grid-column:2;grid-row:1;align-self:start;margin-top:15px}.bottom-caption{bottom:9%;}.side-note,.drag-note{bottom:4%}header{left:5%;right:5%}}
+@media(max-width:560px){header{top:12px;left:4%;right:4%;padding:7px 8px;gap:8px}.brand{font-size:13px;gap:6px}.brand-mark{width:22px;height:22px}.brand-note{display:none}.header-tools{gap:6px}.lang{padding:7px 8px;font-size:9px}.hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:112px 8% 90px}.hero:before{inset:18% 3% 5%;border-radius:20px}.hero-copy{max-width:100%;order:1}.eyebrow{margin-bottom:12px}h1{font-size:60px;margin-bottom:13px}.hero-copy p{font-size:10px;max-width:310px;margin-bottom:15px}.cta{padding:11px 16px}.stage{order:2;height:340px;min-height:340px;margin:0 -5%}.product-info{position:relative;inset:auto;order:3;align-self:flex-end;width:100%;margin:0;text-align:right;z-index:3}.price{font-size:30px}.old-price{font-size:13px}.size-label{margin:16px 0 8px;font-size:9px}.volume-label{margin-top:13px!important}.size{min-width:34px;height:34px;font-size:9px;padding:0 8px}.flavours .size{height:30px;font-size:7px;padding:0 7px}.bottom-caption{display:none}.side-note{left:8%;bottom:3%;font-size:8px}.drag-note{right:8%;bottom:3%;font-size:8px}.scroll-cue{display:none}.features{grid-template-columns:1fr;gap:28px;margin-top:40px}section.details{padding:80px 8%}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html#projects" aria-label="Вернуться в портфолио"><span class="brand-mark">✦</span> <span data-i18n="brand">ЭНЕРГИЯ / ВПЕЧАТЛЕНИЯ</span></a>
+  <div class="header-tools"><div class="brand-note" data-i18n="brandNote">ИНТЕРАКТИВНЫЙ 3D-ПРОДУКТ</div><div class="language-switch" aria-label="Language"><button type="button" data-lang="ru" class="lang active">RU</button><button type="button" data-lang="kk" class="lang">KZ</button><button type="button" data-lang="en" class="lang">EN</button></div></div>
+</header>
+<main>
+<section class="hero" id="product">
+  <div class="hero-copy">
+    <div class="eyebrow" data-i18n="eyebrow">Энергия в каждой детали</div>
+    <h1><span data-i18n="headline1">РАСКРОЙ</span> <span data-i18n="headline2">СВОЮ</span> <span data-i18n="headline3">ЭНЕРГИЮ.</span></h1>
+    <p data-i18n="intro">Почувствуй энергию движения. Рассмотри банку со всех сторон: вращай её мышью и выбирай вкус и объём.</p>
+    <button class="cta" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})" data-i18n="cta">Открыть для себя энергию&nbsp; ↗</button>
+  </div>
+  <div class="stage" id="stage" aria-label="Интерактивная 3D-модель банки. Перетаскивайте мышью для вращения.">
+    <canvas id="scene"></canvas><div class="stage-glow"></div>
+  </div>
+  <div class="product-info">
+    <div class="price">$2.49</div><div class="old-price">$2.99</div>
+    <div class="selected-flavour" id="selectedFlavour">ОРИГИНАЛЬНЫЙ EDITION</div>
+    <div class="size-label" data-i18n="chooseFlavour">ВЫБЕРИ ВКУС</div>
+    <div class="sizes flavours">
+      <button class="size active" data-flavour="original" data-i18n="flavourOriginal">ОРИГИНАЛЬНЫЙ</button>
+      <button class="size" data-flavour="sugarfree" data-i18n="flavourSugarfree">БЕЗ САХАРА</button>
+      <button class="size" data-flavour="tropical" data-i18n="flavourTropical">ТРОПИЧЕСКИЙ</button>
+    </div>
+    <div class="size-label volume-label" data-i18n="chooseVolume">ВЫБЕРИ ОБЪЁМ</div>
+    <div class="sizes volumes">
+      <button class="size active" data-size="250">250</button>
+      <button class="size" data-size="355">355</button>
+      <button class="size" data-size="473">473</button>
+    </div>
+  </div>
+  <div class="side-note" data-i18n="sideNote">ДВИГАЙ МЫШЬ · ПОЧУВСТВУЙ ЭНЕРГИЮ</div>
+  <div class="bottom-caption" data-i18n="caption">УВЕРЕННОСТЬ,<br>НАПОЛНЕННАЯ ЭНЕРГИЕЙ</div>
+  <div class="drag-note" data-i18n="drag">↔ ПЕРЕТАСКИВАЙ ДЛЯ ВРАЩЕНИЯ</div><div class="scroll-cue" data-i18n="scroll">ПРОКРУТИ ВНИЗ ↓</div>
+</section>
+<section class="details" id="story">
+  <div class="section-kicker" data-i18n="kicker">БОЛЬШЕ, ЧЕМ ПРОСТО БАНКА</div>
+  <h2 data-i18n="sectionTitle">СОЗДАНА,<br>ЧТОБЫ ВЫДЕЛЯТЬСЯ.</h2>
+  <p class="details-intro" data-i18n="detailsIntro">Этот концепт объединяет яркую подачу продукта и интерактивную 3D-сцену. Модель банки создаётся прямо в браузере: её можно вращать, рассматривать и менять её размер.</p>
+  <div class="features">
+    <div class="feature"><strong>360°</strong><p data-i18n="feature1">Вращай модель и рассматривай банку под любым углом.</p></div>
+    <div class="feature"><strong data-i18n="feature2Title">В РЕАЛЬНОМ ВРЕМЕНИ</strong><p data-i18n="feature2">Свет, материалы и тени создаются непосредственно в браузере.</p></div>
+    <div class="feature"><strong data-i18n="feature3Title">АДАПТИВНЫЙ ДИЗАЙН</strong><p data-i18n="feature3">Сайт удобно просматривать на компьютере, планшете и смартфоне.</p></div>
+  </div>
+</section>
+</main>
+<footer><span data-i18n="footer">Интерактивный 3D-концепт · Портфолио веб-дизайна</span></footer>
+<div id="toast"></div>
+
+<script>
+(() => {
+  const translations = {
+    ru: {
+      brand:"ЭНЕРГИЯ / ВПЕЧАТЛЕНИЯ", brandNote:"ИНТЕРАКТИВНЫЙ 3D-ПРОДУКТ",
+      eyebrow:"Энергия в каждой детали", headline1:"РАСКРОЙ", headline2:"СВОЮ", headline3:"ЭНЕРГИЮ.",
+      intro:"Почувствуй энергию движения. Рассмотри банку со всех сторон: вращай её мышью и выбирай вкус и объём.",
+      cta:"Открыть для себя энергию ↗", chooseFlavour:"ВЫБЕРИ ВКУС", chooseVolume:"ВЫБЕРИ ОБЪЁМ",
+      flavourOriginal:"ОРИГИНАЛЬНЫЙ", flavourSugarfree:"БЕЗ САХАРА", flavourTropical:"ТРОПИЧЕСКИЙ",
+      sideNote:"ДВИГАЙ МЫШЬ · ПОЧУВСТВУЙ ЭНЕРГИЮ", caption:"УВЕРЕННОСТЬ,<br>НАПОЛНЕННАЯ ЭНЕРГИЕЙ",
+      drag:"↔ ПЕРЕТАСКИВАЙ ДЛЯ ВРАЩЕНИЯ", scroll:"ПРОКРУТИ ВНИЗ ↓",
+      kicker:"БОЛЬШЕ, ЧЕМ ПРОСТО БАНКА", sectionTitle:"СОЗДАНА,<br>ЧТОБЫ ВЫДЕЛЯТЬСЯ.",
+      detailsIntro:"Этот концепт объединяет яркую подачу продукта и интерактивную 3D-сцену. Модель банки создаётся прямо в браузере: её можно вращать, рассматривать и менять её размер.",
+      feature1:"Вращай модель и рассматривай банку под любым углом.",
+      feature2Title:"В РЕАЛЬНОМ ВРЕМЕНИ", feature2:"Свет, материалы и тени создаются непосредственно в браузере.",
+      feature3Title:"АДАПТИВНЫЙ ДИЗАЙН", feature3:"Сайт удобно просматривать на компьютере, планшете и смартфоне.",
+      footer:"Интерактивный 3D-концепт · Портфолио веб-дизайна"
+    },
+    kk: {
+      brand:"ЭНЕРГИЯ / ӘСЕР", brandNote:"ИНТЕРАКТИВТІ 3D ӨНІМ",
+      eyebrow:"Әр бөлшектегі энергия", headline1:"ӨЗ", headline2:"ЭНЕРГИЯҢДЫ", headline3:"СЕЗІН.",
+      intro:"Қозғалыс энергиясын сезін. Құтыны жан-жағынан қарап шық: оны тінтуірмен айналдырып, дәмі мен көлемін таңда.",
+      cta:"Энергия әлемін ашу ↗", chooseFlavour:"ДӘМІН ТАҢДА", chooseVolume:"КӨЛЕМІН ТАҢДА",
+      flavourOriginal:"КЛАССИКАЛЫҚ", flavourSugarfree:"ҚАНТСЫЗ", flavourTropical:"ТРОПИКАЛЫҚ",
+      sideNote:"ТІНТУІРДІ ҚОЗҒА · ЭНЕРГИЯНЫ СЕЗІН", caption:"СЕНІМДІЛІК,<br>ЭНЕРГИЯМЕН ТОЛЫҚҚАН",
+      drag:"↔ АЙНАЛДЫРУ ҮШІН СҮЙРЕ", scroll:"ТӨМЕН ЖЫЛЖЫТ ↓",
+      kicker:"ЖАЙ ҒАНА ҚҰТЫ ЕМЕС", sectionTitle:"ЕРЕКШЕ БОЛУ<br>ҮШІН ЖАСАЛҒАН.",
+      detailsIntro:"Бұл концепт өнімнің әсерлі көрінісін интерактивті 3D-көрініспен біріктіреді. Құты моделі браузерде жасалады: оны айналдыруға, жан-жағынан көруге және өлшемін өзгертуге болады.",
+      feature1:"Модельді айналдырып, құтыны кез келген бұрыштан көр.",
+      feature2Title:"НАҚТЫ УАҚЫТТА", feature2:"Жарық, материалдар мен көлеңкелер тікелей браузерде жасалады.",
+      feature3Title:"БЕЙІМДЕЛГЕН ДИЗАЙН", feature3:"Сайт компьютерде, планшетте және смартфонда ыңғайлы көрінеді.",
+      footer:"Интерактивті 3D-концепт · Веб-дизайн портфолиосы"
+    },
+    en: {
+      brand:"ENERGY / EXPERIENCE", brandNote:"INTERACTIVE 3D PRODUCT",
+      eyebrow:"Energy in every detail", headline1:"UNLEASH", headline2:"YOUR", headline3:"ENERGY.",
+      intro:"Feel the energy of motion. Explore the can from every angle: rotate it with your mouse and choose a flavour and size.",
+      cta:"Discover the energy ↗", chooseFlavour:"CHOOSE A FLAVOUR", chooseVolume:"CHOOSE A SIZE",
+      flavourOriginal:"ORIGINAL", flavourSugarfree:"SUGAR FREE", flavourTropical:"TROPICAL",
+      sideNote:"MOVE YOUR MOUSE · FEEL THE ENERGY", caption:"CONFIDENCE,<br>POWERED BY ENERGY",
+      drag:"↔ DRAG TO ROTATE", scroll:"SCROLL DOWN ↓",
+      kicker:"MORE THAN JUST A CAN", sectionTitle:"MADE TO<br>STAND OUT.",
+      detailsIntro:"This concept combines bold product presentation with an interactive 3D scene. The can model is rendered right in your browser: rotate it, explore every angle and change its size.",
+      feature1:"Rotate the model and explore the can from every angle.",
+      feature2Title:"IN REAL TIME", feature2:"Lighting, materials and shadows are rendered directly in your browser.",
+      feature3Title:"RESPONSIVE DESIGN", feature3:"The experience is designed for desktop, tablet and mobile screens.",
+      footer:"Interactive 3D concept · Web design portfolio"
+    }
+  };
+
+  const prices = {250:'$2.49',355:'$2.99',473:'$3.49'};
+  let currentFlavour = 'original';
+  let currentLanguage = 'ru';
+
+  function applyLanguage(lang) {
+    if (!translations[lang]) return;
+    currentLanguage = lang;
+    document.documentElement.lang = lang === 'kk' ? 'kk' : lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+    });
+    document.querySelectorAll('[data-lang]').forEach(button => {
+      button.classList.toggle('active', button.dataset.lang === lang);
+      button.setAttribute('aria-pressed', button.dataset.lang === lang ? 'true' : 'false');
+    });
+    const activeFlavour = document.querySelector('[data-flavour].active');
+    const activeFlavourKey = {original:'flavourOriginal',sugarfree:'flavourSugarfree',tropical:'flavourTropical'}[activeFlavour?.dataset.flavour || 'original'];
+    document.getElementById('selectedFlavour').textContent = translations[lang][activeFlavourKey];
+    document.getElementById('stage').setAttribute('aria-label', ({
+      ru:'Интерактивная 3D-модель банки. Перетаскивайте мышью для вращения.',
+      kk:'Интерактивті 3D құты моделі. Айналдыру үшін тінтуірмен сүйреңіз.',
+      en:'Interactive 3D can model. Drag with your mouse to rotate.'
+    })[lang]);
+    document.dispatchEvent(new CustomEvent('product-language-change', {detail:{lang}}));
+  }
+
+  document.querySelectorAll('[data-lang]').forEach(button =>
+    button.addEventListener('click', () => applyLanguage(button.dataset.lang))
+  );
+
+  document.querySelectorAll('[data-size]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-size]').forEach(item => item.classList.toggle('active', item === button));
+      const size = button.dataset.size;
+      document.querySelector('.price').textContent = prices[size];
+      document.dispatchEvent(new CustomEvent('product-volume-change', {detail:{size:Number(size)}}));
+    });
+  });
+
+  document.querySelectorAll('[data-flavour]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-flavour]').forEach(item => item.classList.toggle('active', item === button));
+      currentFlavour = button.dataset.flavour;
+      const key = {original:'flavourOriginal',sugarfree:'flavourSugarfree',tropical:'flavourTropical'}[currentFlavour];
+      document.getElementById('selectedFlavour').textContent = translations[currentLanguage][key];
+      document.dispatchEvent(new CustomEvent('product-flavour-change', {detail:{flavour:currentFlavour}}));
+    });
+  });
+
+  applyLanguage('ru');
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.querySelector('#scene'), stage=document.querySelector('#stage');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+camera.position.set(0,0,8.2);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.35;
+scene.add(new THREE.HemisphereLight(0xffe8c5,0x5a1604,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.5);key.position.set(-3,5,6);scene.add(key);
+const rim=new THREE.PointLight(0xffb44d,65,15);rim.position.set(3,1,3);scene.add(rim);
+const back=new THREE.PointLight(0xff3c08,40,12);back.position.set(-3,-1,-3);scene.add(back);
+
+const can=new THREE.Group();scene.add(can);
+const silver=new THREE.MeshStandardMaterial({color:0xd9d9d6,metalness:.88,roughness:.24});
+const blue=new THREE.MeshStandardMaterial({color:0x063b83,metalness:.35,roughness:.28});
+const red=new THREE.MeshStandardMaterial({color:0xe51b25,metalness:.25,roughness:.3});
+const dark=new THREE.MeshStandardMaterial({color:0x20242a,metalness:.8,roughness:.25});
+function cylinder(rt,rb,h,mat,y,radial=96){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,radial,1,false),mat);m.position.y=y;can.add(m);return m}
+cylinder(.83,.83,3.25,silver,0);
+cylinder(.835,.835,.10,dark,1.61);
+cylinder(.835,.835,.075,silver,1.68);
+cylinder(.77,.83,.16,silver,1.48);
+cylinder(.77,.83,.16,silver,-1.48);
+cylinder(.82,.82,.08,dark,-1.64);
+cylinder(.81,.81,.07,silver,-1.69);
+const labelGeo=new THREE.CylinderGeometry(.836,.836,2.82,128,1,true);
+const labelMat=new THREE.MeshStandardMaterial({color:0x06448d,metalness:.25,roughness:.42,side:THREE.DoubleSide});
+const label=new THREE.Mesh(labelGeo,labelMat);can.add(label);
+const stripe=new THREE.Mesh(new THREE.CylinderGeometry(.84,.84,.12,128,1,true),red);stripe.position.y=.9;can.add(stripe);
+const stripe2=new THREE.Mesh(new THREE.CylinderGeometry(.84,.84,.12,128,1,true),red);stripe2.position.y=-.9;can.add(stripe2);
+
+// Canvas artwork wrapped around the can gives the model a crisp product label.
+const art=document.createElement('canvas');art.width=1024;art.height=1024;
+const ctx=art.getContext('2d');
+const tex=new THREE.CanvasTexture(art);tex.colorSpace=THREE.SRGBColorSpace;labelMat.map=tex;labelMat.needsUpdate=true;
+const flavourStyles={
+  original:{top:'#0755a5',bottom:'#021d4a',accent:'#e91d2b'},
+  sugarfree:{top:'#075b9c',bottom:'#031c42',accent:'#c7d6e5'},
+  tropical:{top:'#e6a900',bottom:'#9b3c08',accent:'#f04b16'}
+};
+const canLabelText = {
+  ru:{brand:'ЭНЕРГИЯ',original:['ОРИГИНАЛЬНЫЙ','ТАУРИН · КОФЕИН'],sugarfree:['БЕЗ САХАРА','БЕЗ САХАРА · ЭНЕРГИЯ'],tropical:['ТРОПИЧЕСКИЙ','ТРОПИЧЕСКИЙ ВКУС'],drink:'ЭНЕРГЕТИЧЕСКИЙ НАПИТОК'},
+  kk:{brand:'ҚУАТ',original:['КЛАССИКАЛЫҚ','ТАУРИН · КОФЕИН'],sugarfree:['ҚАНТСЫЗ','ҚАНТСЫЗ · ЭНЕРГИЯ'],tropical:['ТРОПИКАЛЫҚ','ТРОПИКАЛЫҚ ДӘМ'],drink:'ЭНЕРГЕТИКАЛЫҚ СУСЫН'},
+  en:{brand:'ENERGY',original:['ORIGINAL','TAURINE · CAFFEINE'],sugarfree:['SUGAR FREE','ZERO SUGAR · ENERGY'],tropical:['TROPICAL','TROPICAL FLAVOUR'],drink:'ENERGY DRINK'}
+};
+let canLanguage = 'ru';
+function drawLabel(flavour){
+  const s=flavourStyles[flavour];
+  const words=canLabelText[canLanguage][flavour];
+  const g=ctx.createLinearGradient(0,0,1024,1024);g.addColorStop(0,s.top);g.addColorStop(1,s.bottom);
+  ctx.clearRect(0,0,1024,1024);ctx.fillStyle=g;ctx.fillRect(0,0,1024,1024);
+  ctx.fillStyle=s.accent;ctx.beginPath();ctx.ellipse(512,340,270,120,-.12,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff4df';ctx.font='900 92px Arial';ctx.textAlign='center';ctx.fillText(canLabelText[canLanguage].brand,512,365);
+  ctx.font='900 58px Arial';ctx.fillStyle='#fff';ctx.fillText(words[0],512,465);
+  ctx.fillStyle='#e5edf5';ctx.font='bold 34px Arial';ctx.fillText(words[1],512,540);
+  ctx.font='bold 30px Arial';ctx.fillText(canLabelText[canLanguage].drink,512,890);
+  tex.needsUpdate=true;
+}
+drawLabel('original');
+document.addEventListener('product-language-change', event => {
+  canLanguage = event.detail.lang;
+  const active = document.querySelector('[data-flavour].active');
+  drawLabel(active ? active.dataset.flavour : 'original');
+});
+document.addEventListener('product-flavour-change', event => {
+  const flavour = event.detail.flavour;
+  if (!flavourStyles[flavour]) return;
+  drawLabel(flavour);
+  const stripeColour = flavour === 'sugarfree' ? 0xc7d6e5 : flavour === 'tropical' ? 0xf04b16 : 0xe51b25;
+  stripe.material.color.setHex(stripeColour);
+  stripe2.material.color.setHex(stripeColour);
+});
+document.addEventListener('product-volume-change', event => {
+  const size = event.detail.size;
+  can.scale.setScalar(size === 250 ? 1 : size === 355 ? 1.08 : 1.16);
+});
+
+// A subtle metallic top and pull tab.
+const top=new THREE.Mesh(new THREE.CylinderGeometry(.78,.78,.045,96),silver);top.position.y=1.72;can.add(top);
+const tab=new THREE.Mesh(new THREE.TorusGeometry(.16,.045,12,40),dark);tab.rotation.x=Math.PI/2;tab.position.set(0,1.755,.08);can.add(tab);
+const tabHole=new THREE.Mesh(new THREE.CircleGeometry(.075,32),dark);tabHole.rotation.x=-Math.PI/2;tabHole.position.set(0,1.758,.08);can.add(tabHole);
+const bottom=new THREE.Mesh(new THREE.CylinderGeometry(.77,.77,.04,96),dark);bottom.position.y=-1.72;can.add(bottom);
+
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2.25,64),new THREE.MeshBasicMaterial({color:0x7d2b08,transparent:true,opacity:.10}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.0;scene.add(floor);
+let targetX=-.08,targetY=-.25,rotX=0,rotY=0,drag=false,lastX=0,lastY=0;
+stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(drag){targetY+=(e.clientX-lastX)*.009;targetX+=(e.clientY-lastY)*.006;targetX=Math.max(-.8,Math.min(.8,targetX));lastX=e.clientX;lastY=e.clientY}else{const r=stage.getBoundingClientRect();targetY+=(e.clientX-(r.left+r.width/2))/r.width*.0008;targetX=-.08+(e.clientY-(r.top+r.height/2))/r.height*.00025}});
+stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=window.innerWidth<560?9.4:8.2;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();rotX+=(targetX-rotX)*.055;rotY+=(targetY-rotY)*.055;can.rotation.x=rotX+Math.sin(t*.55)*.025;can.rotation.y=rotY+Math.sin(t*.35)*.06;can.position.y=Math.sin(t*.9)*.075;can.rotation.z=Math.sin(t*.45)*.018;renderer.render(scene,camera)}
+animate();
+window.notify=(message)=>{const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200)};
+</script>
+</body>
+</html>
